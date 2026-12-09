@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://portofolio-retro.ugisugiman785.workers.dev/sitemap.xml
+Sitemap: https://sriayuyunita.my.id/sitemap.xml
