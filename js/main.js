@@ -191,6 +191,104 @@
     if (nextBtn) nextBtn.addEventListener('click', () => scrollByCard(1));
   }
 
+  function renderSkillsOrg() {
+    const grid = document.getElementById('skills-org-grid');
+    if (!grid || !DATA.ORGANIZATION) return;
+    grid.innerHTML = '';
+
+    const org = DATA.ORGANIZATION;
+    const orgCard = el('article', 'org-card');
+    const orgTop = el('div', 'org-card-top');
+
+    const ribbon = el('span', 'retro-ribbon retro-ribbon--butter', t(`projects.items.${org.id}.ribbon`));
+    ribbon.style.alignSelf = 'flex-start';
+
+    const title = el('h3', 'org-card-title', t(`projects.items.${org.id}.title`));
+
+    const metaRow = el('div', 'org-card-meta');
+    metaRow.appendChild(el('span', 'modal-pill', t(`projects.items.${org.id}.role`)));
+    metaRow.appendChild(el('span', 'modal-pill', t(`projects.items.${org.id}.period`)));
+
+    const summary = el('p', 'org-card-summary', t(`projects.items.${org.id}.summary`));
+
+    orgTop.appendChild(ribbon);
+    orgTop.appendChild(title);
+    orgTop.appendChild(metaRow);
+    orgTop.appendChild(summary);
+
+    const thumbs = el('div', 'org-thumbs-grid');
+    (org.gallery || []).forEach((item) => {
+      const btn = el('button', 'org-thumb-btn');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', `${t('skillsOrg.viewCertBtn')}: ${t(item.captionKey)}`);
+      const img = el('img');
+      img.src = safeSrc(item.src);
+      img.alt = t(item.captionKey);
+      img.loading = 'lazy';
+      btn.appendChild(img);
+      btn.addEventListener('click', (evt) => {
+        state.lastFocusEl = evt.currentTarget;
+        openLightbox(item.src, item.captionKey);
+      });
+      thumbs.appendChild(btn);
+    });
+
+    const orgBtn = el('button', 'btn-primary');
+    orgBtn.type = 'button';
+    orgBtn.style.alignSelf = 'flex-start';
+    orgBtn.appendChild(el('span', '', t('skillsOrg.orgBtn')));
+    orgBtn.appendChild(el('span', '', '+'));
+    orgBtn.addEventListener('click', (evt) => {
+      state.lastFocusEl = evt.currentTarget;
+      openProjectModal(org.id, 0);
+    });
+
+    orgCard.appendChild(orgTop);
+    orgCard.appendChild(thumbs);
+    orgCard.appendChild(orgBtn);
+
+    const skillsCol = el('div', 'skills-col');
+    (DATA.CERTIFICATES || []).forEach((cert) => {
+      const card = el('article', 'cert-card');
+      const info = el('div', 'cert-info');
+      info.appendChild(el('span', `cert-badge-pill cert-badge-pill--${cert.badgeTone}`, t(cert.badgeKey)));
+      info.appendChild(el('h3', 'cert-title', t(cert.titleKey)));
+      info.appendChild(el('p', 'cert-meta', t(cert.metaKey)));
+      info.appendChild(el('p', 'cert-issuer', t(cert.issuerKey)));
+
+      const thumbBtn = el('button', 'cert-thumb-btn');
+      thumbBtn.type = 'button';
+      thumbBtn.setAttribute('aria-label', `${t('skillsOrg.viewCertBtn')}: ${t(cert.titleKey)}`);
+      const img = el('img');
+      img.src = safeSrc(cert.src);
+      img.alt = t(cert.captionKey);
+      img.loading = 'lazy';
+      thumbBtn.appendChild(img);
+      thumbBtn.addEventListener('click', (evt) => {
+        state.lastFocusEl = evt.currentTarget;
+        openLightbox(cert.src, cert.captionKey);
+      });
+
+      card.appendChild(info);
+      card.appendChild(thumbBtn);
+      skillsCol.appendChild(card);
+    });
+
+    if (Array.isArray(DATA.CORE_SKILLS) && DATA.CORE_SKILLS.length > 0) {
+      const coreBox = el('div', 'core-skills-box');
+      coreBox.appendChild(el('p', 'core-skills-heading', t('skillsOrg.core.heading')));
+      const pillsWrap = el('div', 'core-skills-pills');
+      DATA.CORE_SKILLS.forEach((key) => {
+        pillsWrap.appendChild(el('span', 'hero-chip', t(key)));
+      });
+      coreBox.appendChild(pillsWrap);
+      skillsCol.appendChild(coreBox);
+    }
+
+    grid.appendChild(orgCard);
+    grid.appendChild(skillsCol);
+  }
+
   function renderMoments() {
     const grid = document.getElementById('moments-grid');
     if (!grid) return;
@@ -283,14 +381,19 @@
     const title = el('h2', 'modal-title', t(`projects.items.${project.id}.title`));
     title.id = 'modal-project-title';
 
+    const roleLabel = t('projects.modal.roleLabel');
+    const periodLabel = t(project.periodLabelKey || 'projects.modal.periodLabel');
+    const delivHeading = t(project.deliverablesLabelKey || 'projects.modal.deliverablesLabel');
+    const impactHeading = t(project.impactLabelKey || 'projects.modal.impactLabel');
+
     const pills = el('div', 'modal-meta-pills');
-    pills.appendChild(el('span', 'modal-pill', `${t('projects.modal.roleLabel')}: ${t(`projects.items.${project.id}.role`)}`));
-    pills.appendChild(el('span', 'modal-pill', t(`projects.items.${project.id}.period`)));
+    pills.appendChild(el('span', 'modal-pill', `${roleLabel}: ${t(`projects.items.${project.id}.role`)}`));
+    pills.appendChild(el('span', 'modal-pill', `${periodLabel}: ${t(`projects.items.${project.id}.period`)}`));
 
     const summary = el('p', '', t(`projects.items.${project.id}.summary`));
     summary.style.margin = '0';
 
-    const delivLabel = el('p', 'modal-section-label', t('projects.modal.deliverablesLabel'));
+    const delivLabel = el('p', 'modal-section-label', delivHeading);
     const delivList = el('ul', 'modal-list');
     const deliverables = t(`projects.items.${project.id}.deliverables`);
     if (Array.isArray(deliverables)) {
@@ -299,7 +402,7 @@
       });
     }
 
-    const impactLabel = el('p', 'modal-section-label', t('projects.modal.impactLabel'));
+    const impactLabel = el('p', 'modal-section-label', impactHeading);
     const impactText = el('p', '', t(`projects.items.${project.id}.impact`));
     impactText.style.margin = '0';
 
@@ -325,8 +428,13 @@
     container.appendChild(infoCol);
   }
 
+  function findCaseStudy(projectId) {
+    const all = DATA.ORGANIZATION ? [...DATA.PROJECTS, DATA.ORGANIZATION] : DATA.PROJECTS;
+    return all.find((p) => p.id === projectId);
+  }
+
   function openProjectModal(projectId, activeIndex) {
-    const project = DATA.PROJECTS.find((p) => p.id === projectId);
+    const project = findCaseStudy(projectId);
     const modal = document.getElementById('project-modal');
     const closeBtn = document.getElementById('project-modal-close');
     if (!project || !modal) return;
@@ -415,10 +523,11 @@
     });
 
     renderProjects();
+    renderSkillsOrg();
     renderMoments();
 
     if (state.activeProjectId) {
-      const activeProject = DATA.PROJECTS.find((p) => p.id === state.activeProjectId);
+      const activeProject = findCaseStudy(state.activeProjectId);
       if (activeProject) renderProjectModalContent(activeProject, state.activeGalleryIndex);
     }
 

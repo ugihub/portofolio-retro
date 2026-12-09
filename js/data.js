@@ -13,7 +13,7 @@
   };
 
   const HERO_PORTRAIT = {
-    src: 'assets/WhatsApp Image 2026-12-09 at 09.59.09.jpeg',
+    src: 'assets/WhatsApp Image 2026-12-09 at 09.59.09 (1).jpeg',
     altKey: 'hero.portraitAlt',
   };
 
@@ -51,48 +51,41 @@
       ],
     },
     {
-      id: 'ilbbec',
-      frameTheme: 'butter',
-      cover: 'assets/WhatsApp Image 2026-12-09 at 11.57.06.jpeg',
-      handle: '@ilbbec_ulbi',
-      gallery: [
-        {
-          src: 'assets/WhatsApp Image 2026-12-09 at 11.57.06.jpeg',
-          captionKey: 'projects.items.ilbbec.gallery.0',
-        },
-        {
-          src: 'assets/WhatsApp Image 2026-12-09 at 09.59.08.jpeg',
-          captionKey: 'projects.items.ilbbec.gallery.1',
-        },
-      ],
-    },
-    {
       id: 'asparking',
       frameTheme: 'coral',
       frameMode: 'contain',
-      cover: 'assets/WhatsApp Image 2026-12-09 at 09.59.08 (2).jpeg',
-      handle: 'Brand Identity',
+      cover: 'assets/WhatsApp Image 2026-12-09 at 09.59.07 (3).jpeg',
+      handle: 'Business Plan',
+      periodLabelKey: 'projects.items.asparking.periodLabel',
+      deliverablesLabelKey: 'projects.items.asparking.deliverablesLabel',
+      impactLabelKey: 'projects.items.asparking.impactLabel',
       gallery: [
         {
-          src: 'assets/WhatsApp Image 2026-12-09 at 09.59.08 (2).jpeg',
+          src: 'assets/asparking-cards.jpg',
           captionKey: 'projects.items.asparking.gallery.0',
         },
         {
-          src: 'assets/WhatsApp Image 2026-12-09 at 09.59.08 (1).jpeg',
+          src: 'assets/asparking-lot.jpg',
           captionKey: 'projects.items.asparking.gallery.1',
         },
         {
-          src: 'assets/WhatsApp Image 2026-12-09 at 09.59.07 (3).jpeg',
+          src: 'assets/asparking-sidang.jpg',
           captionKey: 'projects.items.asparking.gallery.2',
+        },
+        {
+          src: 'assets/WhatsApp Image 2026-12-09 at 09.59.07 (3).jpeg',
+          captionKey: 'projects.items.asparking.gallery.3',
         },
       ],
     },
     {
       id: 'himajas',
       frameTheme: 'slate',
+      frameMode: 'contain',
       liveUrl: 'https://himajas.netlify.app/',
-      cover: 'assets/himajas/menu-1.webp',
+      cover: 'assets/himajas/logo-card.jpg',
       handle: '@kantin_himajas08',
+      periodLabelKey: 'projects.items.himajas.periodLabel',
       gallery: [
         {
           src: 'assets/himajas/menu-1.webp',
@@ -103,18 +96,79 @@
           captionKey: 'projects.items.himajas.gallery.1',
         },
         {
-          src: 'assets/himajas/logo.png',
+          src: 'assets/himajas/sosmed.jpg',
           captionKey: 'projects.items.himajas.gallery.2',
+        },
+        {
+          src: 'assets/himajas/storefront.jpg',
+          captionKey: 'projects.items.himajas.gallery.3',
+        },
+        {
+          src: 'assets/himajas/logo-card.jpg',
+          captionKey: 'projects.items.himajas.gallery.4',
         },
       ],
     },
+  ];
+
+  const ORGANIZATION = {
+    id: 'ilbbec',
+    frameTheme: 'butter',
+    cover: 'assets/certs/ilbbec-cert.jpg',
+    handle: '@ilbbec_ulbi',
+    gallery: [
+      {
+        src: 'assets/certs/ilbbec-cert.jpg',
+        captionKey: 'projects.items.ilbbec.gallery.0',
+      },
+      {
+        src: 'assets/WhatsApp Image 2026-12-09 at 11.57.06.jpeg',
+        captionKey: 'projects.items.ilbbec.gallery.1',
+      },
+      {
+        src: 'assets/ilbbec-staff.jpg',
+        captionKey: 'projects.items.ilbbec.gallery.2',
+      },
+    ],
+  };
+
+  const CERTIFICATES = [
+    {
+      id: 'toefl',
+      badgeTone: 'slate',
+      src: 'assets/certs/toefl-cert.jpg',
+      titleKey: 'skillsOrg.certs.toefl.title',
+      issuerKey: 'skillsOrg.certs.toefl.issuer',
+      badgeKey: 'skillsOrg.certs.toefl.badge',
+      metaKey: 'skillsOrg.certs.toefl.meta',
+      captionKey: 'skillsOrg.certs.toefl.caption',
+    },
+    {
+      id: 'sap',
+      badgeTone: 'lilac',
+      src: 'assets/certs/sap-cert.jpg',
+      titleKey: 'skillsOrg.certs.sap.title',
+      issuerKey: 'skillsOrg.certs.sap.issuer',
+      badgeKey: 'skillsOrg.certs.sap.badge',
+      metaKey: 'skillsOrg.certs.sap.meta',
+      captionKey: 'skillsOrg.certs.sap.caption',
+    },
+  ];
+
+  const CORE_SKILLS = [
+    'skillsOrg.core.items.0',
+    'skillsOrg.core.items.1',
+    'skillsOrg.core.items.2',
+    'skillsOrg.core.items.3',
+    'skillsOrg.core.items.4',
+    'skillsOrg.core.items.5',
   ];
 
   const MOMENTS = [
     {
       id: 'courtyard-candid',
       bentoSlot: 'tall-1',
-      src: 'assets/WhatsApp Image 2026-12-09 at 09.59.09 (1).jpeg',
+      src: 'assets/kampus-draft-marketing.jpg',
       captionKey: 'moments.items.courtyardCandid',
       tagKey: 'moments.tags.campus',
     },
@@ -147,6 +201,9 @@
     ABOUT_PORTRAIT,
     FOCUS_PILLARS,
     PROJECTS,
+    ORGANIZATION,
+    CERTIFICATES,
+    CORE_SKILLS,
     MOMENTS,
   };
 

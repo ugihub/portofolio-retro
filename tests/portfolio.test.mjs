@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const rootDir = path.resolve(import.meta.dirname, '..');
 
-test('PORTFOLIO_DATA references valid existing files, 4 projects incl. Himajas, and 4 bento moments', () => {
+test('PORTFOLIO_DATA references valid existing files, 3 projects (logo covers), org ILBBEC, 2 certs, and 4 bento moments', () => {
   const data = require(path.join(rootDir, 'js', 'data.js'));
 
   assert.equal(data.PROFILE.name, 'Sri Ayu Yunita');
@@ -15,12 +15,17 @@ test('PORTFOLIO_DATA references valid existing files, 4 projects incl. Himajas, 
   assert.equal(data.PROFILE.linkedin, 'https://www.linkedin.com/in/sri-ayu-yunita/');
   assert.equal(data.PROFILE.instagram, 'https://www.instagram.com/s_ayyunittaa');
 
-  assert.equal(data.PROJECTS.length, 4);
-  const ilbbec = data.PROJECTS.find((p) => p.id === 'ilbbec');
-  assert.equal(ilbbec.gallery.length, 2);
+  assert.equal(data.PROJECTS.length, 3);
+  const asparking = data.PROJECTS.find((p) => p.id === 'asparking');
+  assert.equal(asparking.cover, 'assets/WhatsApp Image 2026-12-09 at 09.59.07 (3).jpeg');
 
   const himajas = data.PROJECTS.find((p) => p.id === 'himajas');
   assert.equal(himajas.liveUrl, 'https://himajas.netlify.app/');
+  assert.equal(himajas.cover, 'assets/himajas/logo-card.jpg');
+
+  assert.equal(data.ORGANIZATION.id, 'ilbbec');
+  assert.equal(data.ORGANIZATION.gallery.length, 3);
+  assert.equal(data.CERTIFICATES.length, 2);
 
   assert.equal(data.MOMENTS.length, 4);
   assert.deepEqual(
@@ -32,6 +37,9 @@ test('PORTFOLIO_DATA references valid existing files, 4 projects incl. Himajas, 
     data.HERO_PORTRAIT.src,
     data.ABOUT_PORTRAIT.src,
     ...data.PROJECTS.flatMap((p) => [p.cover, ...p.gallery.map((g) => g.src)]),
+    data.ORGANIZATION.cover,
+    ...data.ORGANIZATION.gallery.map((g) => g.src),
+    ...data.CERTIFICATES.map((c) => c.src),
     ...data.MOMENTS.map((m) => m.src),
   ]);
 
@@ -82,7 +90,7 @@ test('I18N_DICT has complete ID and EN parity with non-empty values and safe tra
     }
   }
 
-  for (const project of data.PROJECTS) {
+  for (const project of [...data.PROJECTS, data.ORGANIZATION]) {
     for (const lang of ['id', 'en']) {
       for (const field of ['title', 'role', 'period', 'ribbon', 'summary', 'impact', 'deliverables']) {
         const val = i18n.translate(`projects.items.${project.id}.${field}`, lang);
@@ -339,4 +347,18 @@ test('mobile drawer animates open, slides clicked link right, closes drawer, the
   rafQueue.shift()(0);
   while (rafQueue.length > 0) rafQueue.shift()(1500);
   assert.ok(scrollCalls.length >= 2);
+});
+
+test('SEO metadata, Open Graph WhatsApp share image, robots.txt, and sitemap.xml are valid', () => {
+  const html = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
+  assert.ok(fs.existsSync(path.join(rootDir, 'og-share.jpg')), 'Missing og-share.jpg');
+  assert.ok(fs.statSync(path.join(rootDir, 'og-share.jpg')).size < 300 * 1024, 'og-share.jpg must be < 300KB for WhatsApp');
+  assert.ok(fs.existsSync(path.join(rootDir, 'robots.txt')), 'Missing robots.txt');
+  assert.ok(fs.existsSync(path.join(rootDir, 'sitemap.xml')), 'Missing sitemap.xml');
+
+  assert.match(html, /<link rel="canonical" href="https:\/\/[^"]+"/);
+  assert.match(html, /<meta property="og:image" content="https:\/\/[^"]+\/og-share\.jpg"/);
+  assert.match(html, /<meta property="og:description" content="[^"]+"/);
+  assert.match(html, /<meta name="twitter:card" content="summary_large_image"/);
+  assert.match(html, /<script type="application\/ld\+json">/);
 });
