@@ -1,0 +1,50 @@
+:root {
+  /* Reference Palette: Wash House + Retro Badges */
+  --bg-cream: #F5EFE6;
+  --bg-ivory: #FBF7F0;
+  --bg-paper: #EFE6D8;
+
+  --ink-espresso: #2B271F;
+  --ink-muted: #635B4E;
+  --ink-on-dark: #FBF7F0;
+
+  --accent-terracotta: #BC4B22;
+  --accent-terracotta-dark: #993A18;
+  --accent-lilac: #D4C8E2;
+  --accent-lilac-deep: #9886B0;
+  --accent-butter: #F3CF7A;
+  --accent-olive: #4A5226;
+  --accent-coral: #E67B63;
+  --accent-slate: #4A6B7C;
+
+  --border-warm: #DFD2C0;
+  --border-lilac: rgba(43, 39, 31, 0.14);
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-h2: clamp(2rem, 3.4vw, 2.9rem);
+  --text-h1: clamp(2.65rem, 5.2vw, 4.4rem);
+
+  /* Spacing & Layout */
+  --wrap-max: 1240px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --section-y: clamp(56px, 7vw, 92px);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Shadows & Motion */
+  --shadow-card: 0 12px 28px rgba(43, 39, 31, 0.08);
+  --shadow-modal: 0 24px 60px rgba(43, 39, 31, 0.24);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
