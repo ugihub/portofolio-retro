@@ -13,12 +13,17 @@
   };
 
   const HERO_PORTRAIT = {
-    src: 'assets/WhatsApp Image 2026-12-09 at 09.59.09 (1).jpeg',
+    src: 'assets/ayu-hero-cutout.png',
     altKey: 'hero.portraitAlt',
   };
 
+  const ABOUT_BG_PHOTO = {
+    src: 'assets/WhatsApp Image 2026-12-09 at 09.59.09 (1).jpeg',
+    altKey: 'about.portraitAlt',
+  };
+
   const ABOUT_PORTRAIT = {
-    src: 'assets/ayu-about-cutout.png',
+    src: 'assets/ayu-about-pointing-cutout.png',
     altKey: 'about.portraitAlt',
   };
 
@@ -198,6 +203,7 @@
   const PORTFOLIO_DATA = {
     PROFILE,
     HERO_PORTRAIT,
+    ABOUT_BG_PHOTO,
     ABOUT_PORTRAIT,
     FOCUS_PILLARS,
     PROJECTS,

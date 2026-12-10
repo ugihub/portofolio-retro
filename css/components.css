@@ -334,14 +334,53 @@
   background-color: var(--accent-lilac);
   border: 1.5px dashed var(--ink-espresso);
   z-index: 0;
+  pointer-events: none;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.hero-deco-dots {
+  position: absolute;
+  top: -28px;
+  left: -24px;
+  width: 140px;
+  height: 140px;
+  background-image: radial-gradient(rgba(43, 39, 31, 0.16) 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .hero-deco-stars {
   position: absolute;
-  top: -24px;
+  top: -26px;
   left: 16px;
   z-index: 3;
   pointer-events: none;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.hero-deco-squiggle {
+  position: absolute;
+  top: 74px;
+  right: -18px;
+  z-index: 3;
+  pointer-events: none;
+  transform: rotate(10deg);
+  transition: transform 0.45s var(--ease-out);
+}
+
+.hero-deco-circle {
+  position: absolute;
+  right: -16px;
+  top: 48%;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--accent-coral);
+  border: 2px solid var(--ink-espresso);
+  z-index: 3;
+  pointer-events: none;
+  transition: transform 0.45s var(--ease-out);
 }
 
 .hero-arch {
@@ -356,29 +395,109 @@
   border-bottom-right-radius: 28px;
   padding: 18px;
   box-shadow: var(--shadow-card);
+  overflow: visible;
 }
 
-.hero-arch-frame {
-  width: 100%;
-  height: 100%;
+.hero-arch-backdrop {
+  position: absolute;
+  inset: 18px;
   overflow: hidden;
   border-top-left-radius: clamp(114px, 16vw, 222px);
   border-top-right-radius: 18px;
   border-bottom-left-radius: 18px;
   border-bottom-right-radius: 18px;
-  background-color: var(--bg-paper);
+  background: linear-gradient(180deg, var(--accent-butter) 0%, #EEBD52 62%, #D78B36 100%);
+  border: 2px solid var(--ink-espresso);
+  pointer-events: none;
+  transition: transform 0.45s var(--ease-out);
 }
 
-.hero-arch-frame img {
+.hero-arch-ring {
+  position: absolute;
+  inset: 16px 16px 0;
+  border-top-left-radius: clamp(104px, 15vw, 210px);
+  border-top-right-radius: 14px;
+  border: 1.5px dashed rgba(43, 39, 31, 0.34);
+  border-bottom: 0;
+}
+
+.hero-arch-sun {
+  position: absolute;
+  left: 50%;
+  bottom: -40px;
+  transform: translateX(-50%);
+  width: 92%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(251, 247, 240, 0.72) 0%, rgba(251, 247, 240, 0) 68%);
+  transition: transform 0.45s var(--ease-out);
+}
+
+.hero-arch-cutout-clip {
+  position: relative;
+  z-index: 2;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 35%;
-  transition: transform 0.5s var(--ease-out);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: visible;
+  pointer-events: none;
 }
 
-.hero-arch:hover .hero-arch-frame img {
-  transform: scale(1.025);
+.hero-cutout-group {
+  position: relative;
+  height: 92%;
+  max-height: 96%;
+  width: fit-content;
+  max-width: 94%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform-origin: bottom center;
+  filter: drop-shadow(0 14px 22px rgba(43, 39, 31, 0.24));
+  transition: transform 0.45s var(--ease-out), filter 0.45s var(--ease-out);
+  pointer-events: none;
+}
+
+.hero-cutout-img {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  cursor: pointer;
+  pointer-events: auto;
+  display: block;
+  clip-path: inset(0 0 12px 0 round 0 0 24px 24px);
+}
+
+.hero-cutout-patch {
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  bottom: -4px;
+  min-height: 44px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--ink-espresso);
+  background: linear-gradient(135deg, var(--accent-terracotta) 0%, #9E3D19 100%);
+  box-shadow: 0 5px 0 var(--ink-espresso);
+  pointer-events: none;
+}
+
+.hero-cutout-patch-tag {
+  position: relative;
+  z-index: 1;
+  font-size: 0.625rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-on-dark);
+  white-space: nowrap;
 }
 
 .hero-float-pill {
@@ -396,6 +515,17 @@
   text-transform: uppercase;
   box-shadow: 0 5px 0 rgba(43, 39, 31, 0.16);
   transform: rotate(-4deg);
+  pointer-events: none;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.hero-float-pill--right {
+  top: 130px;
+  left: auto;
+  right: -20px;
+  background-color: var(--accent-slate);
+  color: var(--ink-on-dark);
+  transform: rotate(5deg);
 }
 
 .hero-float-card {
@@ -411,6 +541,60 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  pointer-events: none;
+  transition: transform 0.45s var(--ease-out);
+}
+
+/* Hero Hover Animations (triggered only on #hero-portrait-img hover) */
+.hero-visual-stage:has(#hero-portrait-img:hover) .hero-cutout-group,
+.hero-visual-stage.is-hero-hovered .hero-cutout-group {
+  transform: translateY(-22px) scale(1.06);
+  filter: drop-shadow(0 26px 32px rgba(43, 39, 31, 0.34));
+}
+
+.hero-visual-stage:has(#hero-portrait-img:hover) .hero-arch-backdrop,
+.hero-visual-stage.is-hero-hovered .hero-arch-backdrop {
+  transform: translateY(10px);
+}
+
+.hero-visual-stage:has(#hero-portrait-img:hover) .hero-arch-sun,
+.hero-visual-stage.is-hero-hovered .hero-arch-sun {
+  transform: translateX(-50%) scale(1.14);
+}
+
+.hero-visual-stage:has(#hero-portrait-img:hover) .hero-deco-lilac,
+.hero-visual-stage.is-hero-hovered .hero-deco-lilac {
+  transform: translate(12px, -10px) rotate(1.5deg);
+}
+
+.hero-visual-stage:has(#hero-portrait-img:hover) .hero-deco-stars,
+.hero-visual-stage.is-hero-hovered .hero-deco-stars {
+  transform: translate(-10px, -14px) rotate(-14deg) scale(1.12);
+}
+
+.hero-visual-stage:has(#hero-portrait-img:hover) .hero-deco-squiggle,
+.hero-visual-stage.is-hero-hovered .hero-deco-squiggle {
+  transform: translate(12px, -10px) rotate(4deg);
+}
+
+.hero-visual-stage:has(#hero-portrait-img:hover) .hero-deco-circle,
+.hero-visual-stage.is-hero-hovered .hero-deco-circle {
+  transform: translate(12px, 10px) scale(1.16);
+}
+
+.hero-visual-stage:has(#hero-portrait-img:hover) .hero-float-pill,
+.hero-visual-stage.is-hero-hovered .hero-float-pill {
+  transform: translate(-12px, -10px) rotate(-8deg);
+}
+
+.hero-visual-stage:has(#hero-portrait-img:hover) .hero-float-pill--right,
+.hero-visual-stage.is-hero-hovered .hero-float-pill--right {
+  transform: translate(14px, -12px) rotate(9deg);
+}
+
+.hero-visual-stage:has(#hero-portrait-img:hover) .hero-float-card,
+.hero-visual-stage.is-hero-hovered .hero-float-card {
+  transform: translate(-10px, 8px);
 }
 
 .hero-float-dot {
@@ -439,33 +623,37 @@
   right: -8px;
   bottom: -10px;
   z-index: 3;
-  width: clamp(104px, 12vw, 126px);
-  height: clamp(104px, 12vw, 126px);
-  display: grid;
-  place-items: center;
+  width: clamp(106px, 12vw, 126px);
+  height: clamp(106px, 12vw, 126px);
+  display: block;
   pointer-events: none;
   filter: drop-shadow(0 6px 14px rgba(43, 39, 31, 0.18));
 }
 
 .sticker-badge-svg {
+  display: block;
   width: 100%;
   height: 100%;
+  transform-origin: center center;
   animation: sticker-spin 28s linear infinite;
 }
 
 .sticker-badge-center {
   position: absolute;
-  inset: 0;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 78%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 20px;
+  gap: 1px;
   font-size: 0.5625rem;
   font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: 0.05em;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ink-espresso);
 }
@@ -923,7 +1111,9 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  overflow: visible;
+  overflow-x: clip;
+  overflow-y: visible;
+  cursor: pointer;
 }
 
 .about-pedestal-clip {
@@ -932,6 +1122,161 @@
   overflow: hidden;
   pointer-events: none;
   z-index: 0;
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 0.38s var(--ease-out), transform 0.45s var(--ease-out);
+}
+
+.about-bg-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 44%;
+  z-index: 1;
+  opacity: 1;
+  transition: opacity 0.4s var(--ease-out), transform 0.45s var(--ease-out);
+}
+
+.about-cutout-group {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 20px rgba(43, 39, 31, 0.22));
+  transform-origin: bottom center;
+  transition: opacity 0.3s var(--ease-out), transform 0.45s var(--ease-out), filter 0.45s var(--ease-out);
+}
+
+.about-cutout-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 44%;
+  clip-path: inset(0 8px 16px 8px round 0 0 22px 22px);
+}
+
+.about-cutout-patch {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 8px;
+  height: 82px;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 14px;
+  border-radius: 22px;
+  border: 2px solid var(--ink-espresso);
+  overflow: hidden;
+  box-shadow: 0 5px 0 var(--ink-espresso);
+  pointer-events: none;
+}
+
+.about-cutout-patch-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.about-cutout-patch-label {
+  position: relative;
+  z-index: 1;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-on-dark);
+}
+
+.about-panel-photo:hover .about-bg-photo,
+.about-panel-photo.is-photo-hovered .about-bg-photo {
+  opacity: 0;
+  transform: scale(1.04);
+}
+
+.about-panel-photo:hover .about-pedestal-clip,
+.about-panel-photo.is-photo-hovered .about-pedestal-clip {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.about-panel-photo:hover .about-pedestal,
+.about-panel-photo.is-photo-hovered .about-pedestal {
+  transform: translateX(-50%) translateY(20%);
+}
+
+.about-panel-photo:hover .about-arch-shadow,
+.about-panel-photo.is-photo-hovered .about-arch-shadow {
+  transform: translateX(-56%) translateY(8%);
+}
+
+.about-panel-photo:hover .about-deco-star--1,
+.about-panel-photo.is-photo-hovered .about-deco-star--1 {
+  transform: translate(12px, -16px) rotate(38deg) scale(1.15);
+}
+
+.about-panel-photo:hover .about-deco-star--2,
+.about-panel-photo.is-photo-hovered .about-deco-star--2 {
+  transform: translate(-10px, -10px) rotate(-35deg) scale(1.15);
+}
+
+.about-panel-photo:hover .about-deco-star--3,
+.about-panel-photo.is-photo-hovered .about-deco-star--3 {
+  transform: translate(10px, -8px) rotate(42deg) scale(1.18);
+}
+
+.about-panel-photo:hover .about-deco-squiggle,
+.about-panel-photo.is-photo-hovered .about-deco-squiggle {
+  transform: translate(-12px, -12px) rotate(-4deg);
+}
+
+.about-panel-photo:hover .about-deco-squiggle--right,
+.about-panel-photo.is-photo-hovered .about-deco-squiggle--right {
+  transform: translate(12px, -6px) rotate(12deg);
+}
+
+.about-panel-photo:hover .about-deco-badge-sun,
+.about-panel-photo.is-photo-hovered .about-deco-badge-sun {
+  transform: translate(10px, -12px) rotate(-10deg) scale(1.08);
+}
+
+.about-panel-photo:hover .about-deco-circle,
+.about-panel-photo.is-photo-hovered .about-deco-circle {
+  transform: translate(10px, 8px) scale(1.16);
+}
+
+.about-panel-photo:hover .about-deco-pill--left,
+.about-panel-photo.is-photo-hovered .about-deco-pill--left {
+  transform: translate(-14px, -16px) rotate(-10deg);
+}
+
+.about-panel-photo:hover .about-deco-pill--top-right,
+.about-panel-photo.is-photo-hovered .about-deco-pill--top-right {
+  transform: translate(12px, -14px) rotate(10deg);
+}
+
+.about-panel-photo:hover .about-deco-pill--mid-right,
+.about-panel-photo.is-photo-hovered .about-deco-pill--mid-right {
+  transform: translate(10px, -8px) rotate(-8deg);
+}
+
+.about-panel-photo:hover .about-deco-pill--right,
+.about-panel-photo.is-photo-hovered .about-deco-pill--right {
+  transform: translate(14px, -14px) rotate(9deg);
+}
+
+.about-panel-photo:hover .about-cutout-group,
+.about-panel-photo.is-photo-hovered .about-cutout-group {
+  opacity: 1;
+  transform: translateY(-20px) scale(1.015);
+  filter: drop-shadow(0 24px 30px rgba(43, 39, 31, 0.34));
 }
 
 .about-bg-dots {
@@ -1003,6 +1348,12 @@
   transform: rotate(-12deg);
 }
 
+.about-deco-star--3 {
+  bottom: 120px;
+  right: 16%;
+  transform: rotate(15deg);
+}
+
 .about-deco-squiggle {
   position: absolute;
   top: 104px;
@@ -1011,16 +1362,42 @@
   transition: transform 0.45s var(--ease-out);
 }
 
+.about-deco-squiggle--right {
+  top: 235px;
+  left: auto;
+  right: 14%;
+  transform: rotate(8deg);
+}
+
+.about-deco-badge-sun {
+  position: absolute;
+  top: 158px;
+  right: 14%;
+  z-index: 1;
+  transform: rotate(8deg);
+  filter: drop-shadow(0 4px 0 rgba(43, 39, 31, 0.16));
+  transition: transform 0.45s var(--ease-out);
+}
+
 .about-deco-circle {
   position: absolute;
-  bottom: 66px;
-  right: 12%;
-  width: 34px;
-  height: 34px;
+  bottom: 114px;
+  right: 8%;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   background-color: var(--accent-coral);
   border: 2px solid var(--ink-espresso);
   transition: transform 0.45s var(--ease-out);
+}
+
+.about-deco-circle--small {
+  bottom: auto;
+  top: 66px;
+  right: 26%;
+  width: 18px;
+  height: 18px;
+  background-color: var(--bg-ivory);
 }
 
 .about-deco-pill {
@@ -1044,71 +1421,28 @@
   transform: rotate(-6deg);
 }
 
+.about-deco-pill--top-right {
+  top: 102px;
+  right: 9%;
+  background-color: var(--accent-lilac);
+  color: var(--ink-espresso);
+  transform: rotate(6deg);
+}
+
+.about-deco-pill--mid-right {
+  top: 280px;
+  right: 10%;
+  background-color: var(--bg-ivory);
+  color: var(--ink-espresso);
+  transform: rotate(-4deg);
+}
+
 .about-deco-pill--right {
   bottom: 165px;
   right: 7%;
   background-color: var(--accent-slate);
   color: var(--ink-on-dark);
   transform: rotate(5deg);
-}
-
-.about-cutout-img {
-  position: relative;
-  z-index: 2;
-  height: 92%;
-  max-height: 490px;
-  width: auto;
-  object-fit: contain;
-  cursor: pointer;
-  filter: drop-shadow(0 12px 20px rgba(43, 39, 31, 0.2));
-  transform-origin: bottom center;
-  transition: transform 0.45s var(--ease-out), filter 0.45s var(--ease-out);
-}
-
-.about-panel-photo:has(.about-cutout-img:hover) .about-pedestal,
-.about-panel-photo.is-photo-hovered .about-pedestal {
-  transform: translateX(-50%) translateY(32%);
-}
-
-.about-panel-photo:has(.about-cutout-img:hover) .about-arch-shadow,
-.about-panel-photo.is-photo-hovered .about-arch-shadow {
-  transform: translateX(-56%) translateY(10%);
-}
-
-.about-panel-photo:has(.about-cutout-img:hover) .about-deco-star--1,
-.about-panel-photo.is-photo-hovered .about-deco-star--1 {
-  transform: translate(12px, -16px) rotate(38deg) scale(1.15);
-}
-
-.about-panel-photo:has(.about-cutout-img:hover) .about-deco-star--2,
-.about-panel-photo.is-photo-hovered .about-deco-star--2 {
-  transform: translate(-10px, -10px) rotate(-35deg) scale(1.15);
-}
-
-.about-panel-photo:has(.about-cutout-img:hover) .about-deco-squiggle,
-.about-panel-photo.is-photo-hovered .about-deco-squiggle {
-  transform: translate(-12px, -12px) rotate(-4deg);
-}
-
-.about-panel-photo:has(.about-cutout-img:hover) .about-deco-circle,
-.about-panel-photo.is-photo-hovered .about-deco-circle {
-  transform: translate(10px, 8px) scale(1.16);
-}
-
-.about-panel-photo:has(.about-cutout-img:hover) .about-deco-pill--left,
-.about-panel-photo.is-photo-hovered .about-deco-pill--left {
-  transform: translate(-14px, -16px) rotate(-10deg);
-}
-
-.about-panel-photo:has(.about-cutout-img:hover) .about-deco-pill--right,
-.about-panel-photo.is-photo-hovered .about-deco-pill--right {
-  transform: translate(14px, -14px) rotate(9deg);
-}
-
-.about-cutout-img:hover,
-.about-panel-photo.is-photo-hovered .about-cutout-img {
-  transform: translateY(-28px) scale(1.07);
-  filter: drop-shadow(0 26px 32px rgba(43, 39, 31, 0.34));
 }
 
 /* Right Lilac Panel: Centered Circular Stamp & Clean Link Cards */
@@ -1778,9 +2112,17 @@
     right: 4%;
   }
 
-  .about-cutout-img {
-    height: 92%;
-    max-height: 390px;
+  .about-cutout-group,
+  .about-cutout-img,
+  .about-bg-photo {
+    height: 100%;
+    max-height: none;
+  }
+
+  .about-cutout-patch {
+    height: 76px;
+    left: 10px;
+    right: 10px;
   }
 
   .modal-dialog {
@@ -1832,6 +2174,24 @@
     top: 16px;
     font-size: 0.625rem;
     padding: 5px 11px;
+  }
+
+  .hero-float-pill--right {
+    left: auto;
+    right: 4px;
+    top: 90px;
+  }
+
+  .hero-deco-squiggle {
+    right: -4px;
+    top: 46px;
+    width: 64px;
+  }
+
+  .hero-deco-circle {
+    right: -4px;
+    width: 24px;
+    height: 24px;
   }
 
   .hero-float-card {

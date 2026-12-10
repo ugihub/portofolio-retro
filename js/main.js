@@ -86,15 +86,27 @@
     state.scrollRafId = window.requestAnimationFrame(step);
   }
 
-  function initAboutPhotoHover() {
-    const panel = document.getElementById('about-photo-panel');
-    const img = document.getElementById('about-portrait-img');
-    if (!panel || !img) return;
+  function initHeroPhotoHover() {
+    const stage = document.getElementById('hero-visual-stage');
+    const img = document.getElementById('hero-portrait-img');
+    if (!stage || !img) return;
 
     img.addEventListener('mouseenter', () => {
-      panel.classList.add('is-photo-hovered');
+      stage.classList.add('is-hero-hovered');
     });
     img.addEventListener('mouseleave', () => {
+      stage.classList.remove('is-hero-hovered');
+    });
+  }
+
+  function initAboutPhotoHover() {
+    const panel = document.getElementById('about-photo-panel');
+    if (!panel) return;
+
+    panel.addEventListener('mouseenter', () => {
+      panel.classList.add('is-photo-hovered');
+    });
+    panel.addEventListener('mouseleave', () => {
       panel.classList.remove('is-photo-hovered');
     });
   }
@@ -665,11 +677,14 @@
 
   function init() {
     const heroImg = document.getElementById('hero-portrait-img');
+    const aboutBgImg = document.getElementById('about-bg-img');
     const aboutImg = document.getElementById('about-portrait-img');
     if (heroImg) heroImg.src = safeSrc(DATA.HERO_PORTRAIT.src);
+    if (aboutBgImg && DATA.ABOUT_BG_PHOTO) aboutBgImg.src = safeSrc(DATA.ABOUT_BG_PHOTO.src);
     if (aboutImg) aboutImg.src = safeSrc(DATA.ABOUT_PORTRAIT.src);
 
     initSmoothScroll();
+    initHeroPhotoHover();
     initAboutPhotoHover();
     initLanguageSwitcher();
     initProjectCarouselControls();

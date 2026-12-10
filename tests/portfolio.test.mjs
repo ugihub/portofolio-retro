@@ -35,6 +35,7 @@ test('PORTFOLIO_DATA references valid existing files, 3 projects (logo covers), 
 
   const referencedPaths = new Set([
     data.HERO_PORTRAIT.src,
+    data.ABOUT_BG_PHOTO.src,
     data.ABOUT_PORTRAIT.src,
     ...data.PROJECTS.flatMap((p) => [p.cover, ...p.gallery.map((g) => g.src)]),
     data.ORGANIZATION.cover,
