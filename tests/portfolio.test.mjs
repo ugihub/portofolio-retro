@@ -14,6 +14,8 @@ test('PORTFOLIO_DATA references valid existing files, 3 projects (logo covers), 
   assert.equal(data.PROFILE.email, 'sriayuyunita990@gmail.com');
   assert.equal(data.PROFILE.linkedin, 'https://www.linkedin.com/in/sri-ayu-yunita/');
   assert.equal(data.PROFILE.instagram, 'https://www.instagram.com/s_ayyunittaa');
+  assert.equal(data.PROFILE.cvPath, 'assets/cv/CV_SriAyuYunita.pdf');
+  assert.ok(fs.existsSync(path.join(rootDir, data.PROFILE.cvPath)), 'Missing CV PDF file');
 
   assert.equal(data.PROJECTS.length, 3);
   const asparking = data.PROJECTS.find((p) => p.id === 'asparking');

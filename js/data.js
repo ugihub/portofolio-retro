@@ -10,6 +10,7 @@
     instagram: 'https://www.instagram.com/s_ayyunittaa',
     instagramHandle: '@s_ayyunittaa',
     linkedinLabel: 'Sri Ayu Yunita',
+    cvPath: 'assets/cv/CV_SriAyuYunita.pdf',
   };
 
   const HERO_PORTRAIT = {

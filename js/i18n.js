@@ -37,6 +37,7 @@
           c3: 'Consumer Behavior',
         },
         ctaPrimary: 'Lihat Portofolio',
+        ctaCv: 'Unduh CV',
         ctaSecondary: 'Hubungi Saya',
         stats: {
           s1Num: '4+',
@@ -226,12 +227,14 @@
         body:
           'Sebagai mahasiswa Manajemen Pemasaran di ULBI, saya menikmati proses menjembatani data audiens, komunikasi kemitraan, dan visual yang memikat agar setiap program terasa hidup dan bermakna.',
         cta: 'Kirim Email',
+        ctaCv: 'Unduh CV',
         portraitAlt: 'Sri Ayu Yunita memegang map hijau ULBI',
         stampTop: 'PEMASARAN • ULBI • BANDUNG • KREATIF •',
         socialHeading: 'Terhubung Langsung',
         instagramLabel: 'Instagram · @s_ayyunittaa',
         linkedinLabel: 'LinkedIn · Sri Ayu Yunita',
         emailLinkLabel: 'Gmail · sriayuyunita990@gmail.com',
+        cvLinkLabel: 'Curriculum Vitae · Unduh PDF',
       },
       moments: {
         eyebrow: 'CERITA KAMPUS',
@@ -293,6 +296,7 @@
           c3: 'Consumer Behavior',
         },
         ctaPrimary: 'Explore Portfolio',
+        ctaCv: 'Download CV',
         ctaSecondary: 'Get in Touch',
         stats: {
           s1Num: '4+',
@@ -482,12 +486,14 @@
         body:
           'As a Marketing Management student at ULBI, I love connecting audience insight, partnership strategy, and warm visual storytelling so every campaign feels human and memorable.',
         cta: 'Email Me',
+        ctaCv: 'Download CV',
         portraitAlt: 'Sri Ayu Yunita holding a green ULBI folder',
         stampTop: 'MARKETING • ULBI • BANDUNG • CREATIVE •',
         socialHeading: 'Connect Directly',
         instagramLabel: 'Instagram · @s_ayyunittaa',
         linkedinLabel: 'LinkedIn · Sri Ayu Yunita',
         emailLinkLabel: 'Gmail · sriayuyunita990@gmail.com',
+        cvLinkLabel: 'Curriculum Vitae · Download PDF',
       },
       moments: {
         eyebrow: 'CAMPUS JOURNAL',
